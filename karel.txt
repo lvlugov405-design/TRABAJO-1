@@ -1,0 +1,47 @@
+iniciar-programa
+
+    define-nueva-instruccion gira-derecha como inicio
+        repetir 3 veces
+            gira-izquierda;
+        fin;
+        
+    {Avanza hasta encontrar pared}
+    define-nueva-instruccion buscar-pared como inicio
+        mientras frente-libre hacer inicio
+            avanza;
+        fin;
+    fin;
+
+    {Al encontrar pared, girar a la izquierda para que esta quede a la derecha}   
+    define-nueva-instruccion seguir-pared como inicio
+        gira-izquierda;
+    fin;
+
+    {Sigue la pared hasta encontrar la salida, una vez sale de la caja se apaga}
+    define-nueva-instruccion escapar como inicio
+        mientras no-junto-a-zumbador hacer inicio
+            si derecha-libre entonces inicio {Si la derecha esta libre, sale y se apaga}
+                gira-derecha;
+                avanza;   { salida de la caja }
+                avanza;   { se aleja de la caja }
+                apagate;
+            fin
+            sino inicio
+                si frente-libre entonces inicio {el frente esta libre, avanza}
+                    avanza;
+                fin
+                sino inicio
+                    gira-izquierda;{ si la derecha y el frente estan bloqueados, gira izq}
+                fin;
+            fin;
+        fin;
+    fin;
+
+    inicia-ejecucion
+        buscar-pared;         
+        seguir-pared; 
+        escapar;               
+        apagate;
+    termina-ejecucion
+
+finalizar-programa
